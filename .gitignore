@@ -1,0 +1,6 @@
+__pycache__/
+/.env
+/data/
+/log.jsonl
+/log2d.jsonl
+/usage2d.sqlite3*

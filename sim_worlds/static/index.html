@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Simulator</title>
+  <link rel="stylesheet" href="/world.css">
+  <script src="/controls.js" defer></script>
+  <script src="/world.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="toolbar">
+      <div>
+        <p id="mode" class="mode">Connecting</p>
+        <h1 id="title">World Simulator</h1>
+      </div>
+      <div class="controls">
+        <span id="clock" class="clock"></span>
+        <label id="pace-control" class="pace" hidden>Speed
+          <select id="pace">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <button id="pause" type="button" disabled>Pause</button>
+      </div>
+    </header>
+    <p id="connection" class="connection" role="status" hidden></p>
+    <div class="layout">
+      <div class="main-column">
+        <section class="panel map-panel" aria-labelledby="map-title">
+          <div class="panel-heading">
+            <h2 id="map-title">World map</h2>
+            <span id="hormone-mode"></span>
+          </div>
+          <section id="conversation" class="conversation" aria-labelledby="dialogue-title" hidden>
+            <h3 id="dialogue-title">Latest conversation</h3>
+            <div id="dialogue"><p>Waiting for a resource contest.</p></div>
+          </section>
+          <canvas id="map" width="700" height="500" aria-label="Map of characters and resource sites">
+            Character details are available in the Characters panel.
+          </canvas>
+        </section>
+        <details id="resource-controls" class="panel resource-controls" hidden>
+          <summary>Resource controls</summary>
+          <form id="resource-form" class="edit-form">
+            <label class="form-field">Resource site <select id="resource-site"></select></label>
+            <div class="resource-fields">
+              <label class="form-field">Stock <input name="stock" type="number" min="0" max="100" step="1" required></label>
+              <label class="form-field">Capacity <input name="capacity" type="number" min="1" max="100" step="1" required></label>
+              <label class="form-field">Refill per 120 ticks <input name="refill" type="number" min="0" max="100" step="1" required></label>
+            </div>
+            <p class="form-help">Set refill to 0 to stop regeneration at this site.</p>
+            <button type="submit" class="apply">Apply resource settings</button>
+            <p id="resource-feedback" class="feedback" role="status"></p>
+          </form>
+        </details>
+        <section class="panel activity" aria-labelledby="activity-title">
+          <div class="panel-heading"><h2 id="activity-title">Recent activity</h2></div>
+          <ol id="events"><li>Waiting for the first encounter.</li></ol>
+        </section>
+      </div>
+      <aside class="panel sidebar" aria-labelledby="characters-title">
+        <div class="panel-heading"><h2 id="characters-title">Characters</h2></div>
+        <div id="characters" class="characters"></div>
+        <details id="character-controls" class="character-controls" hidden>
+          <summary>Edit character</summary>
+          <form id="character-form" class="edit-form">
+            <label class="form-field">Character prompt <textarea name="prompt" rows="4" maxlength="1500" required></textarea></label>
+            <p id="prompt-help" class="form-help"></p>
+            <fieldset id="hormone-fields">
+              <legend>Hormone baselines</legend>
+              <div id="hormone-inputs" class="hormone-inputs"></div>
+            </fieldset>
+            <button type="submit" class="apply">Apply character settings</button>
+            <p id="character-feedback" class="feedback" role="status"></p>
+          </form>
+        </details>
+        <section id="details" class="details" aria-label="Selected character"></section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
